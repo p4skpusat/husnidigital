@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HusniDigital | Percetakan Profesional & Terpercaya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .hero-gradient { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); }
+        .glass-nav { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        
+        /* Thumbnail Styling */
+        .img-card { 
+            width: 100%; height: 200px; object-fit: cover; border-radius: 1rem; 
+            transition: all 0.3s ease; border: 1px solid #e2e8f0; cursor: pointer;
+        }
+        .img-card:hover { transform: scale(1.05); border-color: #3b82f6; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        
+        /* Lightbox Modal Zoom */
+        #lightbox {
+            display: none; position: fixed; z-index: 9999;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            align-items: center; justify-content: center; padding: 20px;
+        }
+        #lightbox img { max-width: 90%; max-height: 80vh; border-radius: 8px; border: 3px solid white; }
+
+        /* Floating WhatsApp Button */
+        .float-wa {
+            position: fixed; bottom: 20px; right: 20px;
+            background-color: #25d366; color: #fff;
+            border-radius: 50px; text-align: center;
+            box-shadow: 2px 5px 15px rgba(0,0,0,0.3);
+            z-index: 1000; display: flex; align-items: center;
+            padding: 12px 20px; text-decoration: none; transition: all 0.3s ease;
+        }
+        .float-wa:hover { background-color: #128c7e; transform: scale(1.1); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <div id="lightbox" onclick="this.style.display='none'">
+        <span class="absolute top-5 right-10 text-white text-5xl cursor-pointer">&times;</span>
+        <img id="lightbox-img" src="">
+        <p class="absolute bottom-5 text-white italic text-sm">Klik di mana saja untuk menutup</p>
+    </div>
+
+    <a href="https://wa.me/6285166495459" class="float-wa" target="_blank">
+        <i class="fab fa-whatsapp text-2xl"></i>
+        <span class="ml-2 font-bold text-sm">Chat Admin</span>
+    </a>
+
+    <nav class="glass-nav shadow-sm sticky top-0 z-50 border-b border-slate-200">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="flex flex-col">
+                <a href="#" class="text-xl md:text-2xl font-extrabold tracking-tight text-blue-700 leading-none">
+                    Husni<span class="text-slate-800">Digital</span>
+                </a>
+                <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-slate-500 italic">Premium Printing</span>
+            </div>
+            <div class="flex items-center space-x-4 md:space-x-6">
+                <div class="hidden lg:flex space-x-6 font-semibold text-xs uppercase tracking-widest text-slate-600">
+                    <a href="#about" class="hover:text-blue-600 transition">Tentang</a>
+                    <a href="#portfolio" class="hover:text-blue-600 transition">Galeri</a>
+                    <a href="#location" class="hover:text-blue-600 transition">Lokasi</a>
+                    <a href="https://shopee.co.id/husnidigital" target="_blank" class="text-orange-600 font-bold hover:text-orange-700 transition">Shopee</a>
+                </div>
+                <a href="#order" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-blue-700 transition uppercase tracking-tighter">Order WA</a>
+                <div class="border-l pl-4 border-slate-300">
+                    <img src="logo.png" alt="Logo" class="h-10 w-auto object-contain" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-gradient text-white py-20 px-6 text-center">
+        <div class="container mx-auto">
+            <h2 class="text-4xl md:text-6xl font-extrabold mb-6 italic">Cetak Cepat <span class="text-blue-400">Hasil Hebat</span></h2>
+            <p class="text-lg md:text-xl mb-10 text-slate-300 max-w-2xl mx-auto italic font-light">Partner terpercaya untuk banner, foto, dan stiker berkualitas tinggi.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="https://shopee.co.id/husnidigital" target="_blank" class="bg-[#EE4D2D] text-white px-8 py-4 rounded-full font-bold hover:opacity-90 transition shadow-lg flex items-center">
+                    <i class="fas fa-shopping-bag mr-2"></i> Toko Shopee
+                </a>
+                <a href="#location" class="bg-white text-slate-900 px-8 py-4 rounded-full font-bold hover:bg-slate-100 transition shadow-lg flex items-center">
+                    <i class="fas fa-map-marker-alt mr-2"></i> Lokasi Workshop
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-6 max-w-4xl text-center">
+            <h3 class="text-3xl font-bold text-slate-800 mb-8 border-b-2 border-blue-600 inline-block pb-2 italic">Sejarah HusniDigital</h3>
+            <p class="text-slate-600 leading-relaxed text-lg italic">Berawal dari semangat memberikan kemudahan akses percetakan berkualitas bagi masyarakat, <strong>HusniDigital</strong> didirikan sebagai solusi percetakan digital yang cepat, ramah, dan profesional.</p>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-16 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold mb-2 uppercase tracking-wide italic underline decoration-blue-500">Galeri Hasil Cetak</h3>
+                <p class="text-slate-500 text-sm italic italic">Klik gambar untuk memperbesar tampilan</p>
+            </div>
+
+            <h4 class="text-xl font-bold mb-6 text-blue-700 italic border-l-4 border-blue-700 pl-3">Produk Cetak Foto</h4>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-12">
+                <img src="cetak-foto1.jpg" class="img-card" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/300x200?text=Cetak+Foto+1'">
+                <img src="cetak-foto2.jpg" class="img-card" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/300x200?text=Cetak+Foto+2'">
+                <img src="cetak-foto3.jpg" class="img-card" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/300x200?text=Cetak+Foto+3'">
+                <img src="cetak-foto4.jpg" class="img-card" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/300x200?text=Cetak+Foto+4'">
+                <img src="cetak-foto5.jpg" class="img-card" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/300x200?text=Cetak+Foto+5'">
+            </div>
+
+            <h4 class="text-xl font-bold mb-6 text-blue-700 italic border-l-4 border-blue-700 pl-3">Produk Cetak Banner</h4>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-12">
+                <img src="banner1.jpg" class="img-card" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/300x200?text=Banner+1'">
+                <img src="banner2.jpg" class="img-card" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/300x200?text=Banner+2'">
+                <img src="banner3.jpg" class="img-card" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/300x200?text=Banner+3'">
+                <img src="banner4.jpg" class="img-card" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/300x200?text=Banner+4'">
+                <img src="banner5.jpg" class="img-card" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/300x200?text=Banner+5'">
+            </div>
+
+            <h4 class="text-xl font-bold mb-6 text-blue-700 italic border-l-4 border-blue-700 pl-3">Produk Cetak Stiker</h4>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <img src="stiker1.jpg" class="img-card" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/300x200?text=Stiker+1'">
+                <img src="stiker2.jpg" class="img-card" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/300x200?text=Stiker+2'">
+                <img src="stiker3.jpg" class="img-card" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/300x200?text=Stiker+3'">
+                <img src="stiker4.jpg" class="img-card" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/300x200?text=Stiker+4'">
+                <img src="stiker5.jpg" class="img-card" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/300x200?text=Stiker+5'">
+            </div>
+        </div>
+    </section>
+
+    <section id="location" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-10 items-center">
+                <div class="md:w-1/2">
+                    <h3 class="text-3xl font-bold text-slate-800 mb-6 italic border-l-8 border-blue-600 pl-4 uppercase">Lokasi Workshop</h3>
+                    <p class="text-slate-600 mb-6 italic text-lg leading-relaxed">
+                        Kunjungi workshop kami untuk melihat sampel bahan, konsultasi desain, atau mengambil pesanan Anda secara langsung.
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-blue-100 p-3 rounded-full text-blue-600"><i class="fas fa-map-marked-alt"></i></div>
+                            <span class="font-semibold italic">HusniDigital - Percetakan Profesional</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-green-100 p-3 rounded-full text-green-600"><i class="fas fa-clock"></i></div>
+                            <span class="font-semibold italic">Buka: Senin - Sabtu (Pukul 08:00 - 17:00)</span>
+                        </div>
+                    </div>
+                    <a href="https://maps.google.com/?q=HusniDigital" target="_blank" class="inline-block bg-slate-900 text-white px-8 py-3 rounded-xl font-bold hover:bg-slate-700 transition shadow-lg">
+                        <i class="fas fa-location-arrow mr-2"></i> Buka di Google Maps
+                    </a>
+                </div>
+                <div class="md:w-1/2 w-full h-80 bg-slate-100 rounded-3xl overflow-hidden shadow-inner border-2 border-slate-200 flex flex-col items-center justify-center relative">
+                    <i class="fas fa-map-marked-alt text-6xl text-slate-300 mb-4"></i>
+                    <p class="text-slate-400 font-bold italic">PETA DIGITAL HUSNIDIGITAL</p>
+                    <a href="https://maps.google.com/?q=HusniDigital" target="_blank" class="absolute inset-0 bg-black/5 hover:bg-transparent transition flex items-center justify-center">
+                         <span class="bg-white/90 px-4 py-2 rounded-lg font-bold shadow-md border border-blue-200">Klik Untuk Navigasi</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="order" class="py-16 bg-slate-50">
+        <div class="container mx-auto px-6 max-w-2xl">
+            <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-200">
+                <h3 class="text-3xl font-bold text-center text-slate-800 mb-6 italic underline decoration-blue-500">Formulir Pesanan</h3>
+                <form id="orderForm" class="space-y-4">
+                    <input type="text" id="nama" placeholder="Nama Lengkap" class="w-full p-3 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-blue-500" required>
+                    <select id="produk" class="w-full p-3 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-blue-500 font-semibold italic text-slate-600">
+                        <option>Cetak Foto</option>
+                        <option>Banner / Spanduk</option>
+                        <option>Stiker / Label</option>
+                        <option>Lainnya</option>
+                    </select>
+                    <textarea id="detail" class="w-full p-3 rounded-xl border border-slate-300 h-28 outline-none focus:ring-2 focus:ring-blue-500" placeholder="Detail: Ukuran, Jumlah, dll..." required></textarea>
+                    <button type="submit" class="w-full bg-blue-600 text-white font-bold py-4 rounded-xl hover:bg-blue-700 transition shadow-lg uppercase tracking-widest">Kirim ke WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 bg-white border-t border-slate-200 text-center">
+        <div class="flex justify-center space-x-8 mb-6 text-3xl">
+            <a href="https://shopee.co.id/husnidigital" target="_blank" class="text-orange-500 hover:scale-125 transition"><i class="fas fa-shopping-bag"></i></a>
+            <a href="https://wa.me/6285166495459" target="_blank" class="text-green-500 hover:scale-125 transition"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p class="text-slate-400 text-xs font-bold tracking-widest uppercase italic">© 2026 HusniDigital - Indonesia High Quality Printing</p>
+    </footer>
+
+    <script>
+        // Fungsi Zoom Foto
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        // Fungsi Kirim Pesan WA
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nama = document.getElementById('nama').value;
+            const produk = document.getElementById('produk').value;
+            const detail = document.getElementById('detail').value;
+            const message = `Halo HusniDigital,%0A%0ASaya ingin memesan:%0A*Nama:* ${nama}%0A*Produk:* ${produk}%0A*Detail:* ${detail}`;
+            window.open(`https://wa.me/6285166495459?text=${message}`, '_blank');
+        });
+    </script>
+
+</body>
+</html>
